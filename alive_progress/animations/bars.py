@@ -38,26 +38,26 @@ def bar_factory(chars=None, *, tip=None, background=None, borders=None, errors=N
     @bar_controller
     def inner_bar_factory(length, spinner_factory=None):
         if chars:
-            if is_wide(chars[-1]):  # previous chars can be anything.
-                def fill_style(complete, filling):  # wide chars fill.
+            if is_wide(chars[-1]):
+                def fill_style(complete, filling):
                     odd = bool(complete % 2)
-                    fill = (None,) if odd != bool(filling) else ()  # odd XOR filling.
-                    fill += (chars[-1], None) * int(complete / 2)  # already marked wide chars.
+                    fill = (None,) if odd != bool(filling) else ()
+                    fill += (chars[-1], None) * int(complete / 2)
                     if filling and odd:
                         fill += mark_graphemes((chars[filling - 1],))
                     return fill
-            else:  # previous chars cannot be wide.
-                def fill_style(complete, filling):  # narrow chars fill.
-                    fill = (chars[-1],) * complete  # unneeded marks here.
+            else:
+                def fill_style(complete, filling):
+                    fill = (chars[-1],) * complete
                     if filling:
-                        fill += (chars[filling - 1],)  # no widies here.
+                        fill += (chars[filling - 1],)
                     return fill
         else:
-            def fill_style(complete, filling):  # invisible fill.
+            def fill_style(complete, filling):
                 return fix_cells(padding[:complete + bool(filling)])
 
         def running(fill):
-            return None, (fix_cells(padding[len(fill) + len_tip:]),)  # this is a 1-tuple.
+            return None, (fix_cells(padding[len(fill) + len_tip - 1:]),)
 
         def ended(fill):
             border = None if len(fill) + len(underflow) <= length else underflow
@@ -89,7 +89,7 @@ def bar_factory(chars=None, *, tip=None, background=None, borders=None, errors=N
     assert not (chars and not is_wide(chars[-1]) and has_wide(chars)), \
         'cannot use grapheme with a narrow last char'
 
-    chars = split_graphemes(chars or '')  # the only one not yet marked.
+    chars = split_graphemes(chars or '')
     tip, background = (to_cells(x) for x in (tip, background or ' '))
     underflow, overflow = extract_fill_graphemes(errors, (f'⚠{VS_15}', f'✗{VS_15}'))
     num_graphemes, len_tip = len(chars) or 1, len(tip)
