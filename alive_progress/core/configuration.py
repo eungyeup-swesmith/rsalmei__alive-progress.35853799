@@ -59,7 +59,7 @@ def _int_input_factory(lower, upper):
     def _input(x):
         try:
             x = int(x)
-            return x if lower <= x <= upper else ERROR
+            return x if lower <= x < upper else ERROR
         except TypeError:
             return ERROR
 
