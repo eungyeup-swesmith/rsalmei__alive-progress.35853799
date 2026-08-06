@@ -146,7 +146,7 @@ def bouncing_spinner_factory(chars, length=None, block=None, background=None, *,
     block_1, block_2 = split_options(block)
     scroll_1 = scrolling_spinner_factory(chars_1, length, block_1, background, right=right,
                                          hide=hide, wrap=False, overlay=overlay)
-    scroll_2 = scrolling_spinner_factory(chars_2, length, block_2, background, right=not right,
+    scroll_2 = scrolling_spinner_factory(chars_2, length, block_2, background, right=right,
                                          hide=hide, wrap=False, overlay=overlay)
     return sequential_spinner_factory(scroll_1, scroll_2)
 
