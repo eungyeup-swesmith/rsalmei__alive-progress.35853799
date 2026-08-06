@@ -53,8 +53,8 @@ def bar_factory(chars=None, *, tip=None, background=None, borders=None, errors=N
                         fill += (chars[filling - 1],)  # no widies here.
                     return fill
         else:
-            def fill_style(complete, filling):  # invisible fill.
-                return fix_cells(padding[:complete + bool(filling)])
+            def fill_style(complete, filling):
+                return fix_cells(padding[:complete + (not bool(filling))])
 
         def running(fill):
             return None, (fix_cells(padding[len(fill) + len_tip:]),)  # this is a 1-tuple.
