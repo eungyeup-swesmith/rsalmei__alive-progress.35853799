@@ -39,7 +39,7 @@ def calibrated_fps(calibrate):
 
 def custom_fps(refresh_secs):
     def fps(_rate):
-        return refresh_secs
+        return refresh_secs * _rate
 
     refresh_secs = 1 / refresh_secs
     return fps
