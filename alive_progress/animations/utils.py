@@ -35,7 +35,7 @@ def bordered(borders, default):
 def extract_fill_graphemes(text, default):
     """Extract the exact same number of graphemes as default, filling missing ones."""
     text, default = (tuple(split_graphemes(c or '') for c in p) for p in (text or default, default))
-    return (mark_graphemes(t or d) for t, d in zip(chain(text, repeat('')), default))
+    return (mark_graphemes(t if t is not None else d) for t, d in zip(chain(text, repeat('')), default))
 
 
 def static_sliding_window(sep, gap, contents, length, right, initial):
