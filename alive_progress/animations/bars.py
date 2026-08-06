@@ -106,37 +106,38 @@ def bar_controller(inner_bar_factory):
 
         Returns:
             a bar renderer
-
         """
         with about_time() as t_compile:
-            draw_known, running, ended, draw_unknown = inner_bar_factory(length, spinner_factory)
+            draw_known, running, ended, draw_unknown = inner_bar_factory(
+                length, spinner_factory
+            )
 
         def draw(percent):
             return draw_known(running, percent)
 
         def draw_end(percent):
-            return draw_known(ended, percent)
+            return draw_known(running, percent)
 
-        def bar_check(*args, **kwargs):  # pragma: no cover
+        def bar_check(*args, **kwargs):
             return check(draw, t_compile, *args, **kwargs)
 
         draw.__dict__.update(
-            end=draw_end, unknown=draw_unknown,
+            end=draw_end,
+            unknown=draw_unknown,
             check=fix_signature(bar_check, check, 2),
         )
 
         if draw_unknown:
             def draw_unknown_end(_percent=None):
-                return draw_end(1.)
+                return draw_end(1.0)
 
             draw_unknown.end = draw_unknown_end
 
         return draw
 
-    def compile_and_check(*args, **kwargs):  # pragma: no cover
+    def compile_and_check(*args, **kwargs):
         """Compile this bar factory at some length, and..."""
-        # since a bar does not have a natural length, I have to choose one...
-        bar_assembler_factory(40).check(*args, **kwargs)  # noqa
+        bar_assembler_factory(40).check(*args, **kwargs)
 
     bar_assembler_factory.__dict__.update(
         check=fix_signature(compile_and_check, check, 2),
