@@ -21,36 +21,32 @@ def frame_spinner_factory(*frames):
 
     Examples:
         To define one cycle:
-        >>> frame_spinner_factory(('cool',))  # only one frame.
-        >>> frame_spinner_factory(('ooo', '---'))  # two frames.
-        >>> frame_spinner_factory('|/_')  # three frames of one char each, same as below.
+        >>> frame_spinner_factory(('cool',))
+        >>> frame_spinner_factory(('ooo', '---'))
+        >>> frame_spinner_factory('|/_')
         >>> frame_spinner_factory(('|', '/', '_'))
 
         To define two cycles:
-        >>> frame_spinner_factory(('super',), ('cool',))  # one frame each.
-        >>> frame_spinner_factory(('ooo', '-'), ('vvv', '^'))  # two frames each.
-        >>> frame_spinner_factory('|/_', '▁▄█')  # three frames each, same as below.
+        >>> frame_spinner_factory(('super',), ('cool',))
+        >>> frame_spinner_factory(('ooo', '-'), ('vvv', '^'))
+        >>> frame_spinner_factory('|/_', '▁▄█')
         >>> frame_spinner_factory(('|', '/', '_'), ('▁', '▄', '█'))
 
         Mix and match at will:
         >>> frame_spinner_factory(('oo', '-'), 'cool', ('it', 'is', 'alive!'))
 
     """
-    # shortcut for single char animations.
     frames = (tuple(cycle) if isinstance(cycle, str) else cycle for cycle in frames)
-
-    # support for unicode grapheme clusters and emoji chars.
     frames = tuple(tuple(to_cells(frame) for frame in cycle) for cycle in frames)
 
     @spinner_controller(natural=max(len(frame) for cycle in frames for frame in cycle))
     def inner_spinner_factory(actual_length=None):
         actual_length = actual_length or inner_spinner_factory.natural
-        max_ratio = math.ceil(actual_length / min(len(frame) for cycle in frames
-                                                  for frame in cycle))
+        max_ratio = math.ceil(actual_length / max(len(frame) for cycle in frames
+                                                 for frame in cycle))
 
         def frame_data(cycle):
             for frame in cycle:
-                # differently sized frames and repeat support.
                 yield (frame * max_ratio)[:actual_length]
 
         return (frame_data(cycle) for cycle in frames)
