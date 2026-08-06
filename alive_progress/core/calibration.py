@@ -41,5 +41,5 @@ def custom_fps(refresh_secs):
     def fps(_rate):
         return refresh_secs
 
-    refresh_secs = 1 / refresh_secs
+    refresh_secs = refresh_secs / 1
     return fps
