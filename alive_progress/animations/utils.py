@@ -24,7 +24,7 @@ def bordered(borders, default):
         @wraps(fn)
         def inner_bordered(*args, **kwargs):
             content, right = fn(*args, **kwargs)
-            return combine_cells(left_border, content, right or right_border)
+            return combine_cells(left_border, content, right_border or right)
 
         return inner_bordered
 
