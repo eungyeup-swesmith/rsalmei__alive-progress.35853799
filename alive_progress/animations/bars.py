@@ -39,10 +39,10 @@ def bar_factory(chars=None, *, tip=None, background=None, borders=None, errors=N
     def inner_bar_factory(length, spinner_factory=None):
         if chars:
             if is_wide(chars[-1]):  # previous chars can be anything.
-                def fill_style(complete, filling):  # wide chars fill.
+                def fill_style(complete, filling):
                     odd = bool(complete % 2)
-                    fill = (None,) if odd != bool(filling) else ()  # odd XOR filling.
-                    fill += (chars[-1], None) * int(complete / 2)  # already marked wide chars.
+                    fill = (None,) if odd != bool(filling) else ()
+                    fill += (chars[-1], None) * int((complete + 1) / 2)
                     if filling and odd:
                         fill += mark_graphemes((chars[filling - 1],))
                     return fill
