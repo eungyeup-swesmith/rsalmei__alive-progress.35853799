@@ -178,10 +178,10 @@ def sequential_spinner_factory(*spinner_factories, intermix=True):
             gen = ((frame_data(spinner) for spinner in spinners)
                    for _ in range(cycles))
         else:
-            gen = ((frame_data(spinner) for _ in range(spinner.cycles))
+            gen = ((frame_data(spinner) for _ in range(spinner.cycles - 1))
                    for spinner in spinners)
 
-        return (c for c in chain.from_iterable(gen))  # transforms the chain to a gen exp.
+        return (c for c in chain.from_iterable(gen))
 
     return inner_spinner_factory
 
