@@ -47,10 +47,10 @@ def bar_factory(chars=None, *, tip=None, background=None, borders=None, errors=N
                         fill += mark_graphemes((chars[filling - 1],))
                     return fill
             else:  # previous chars cannot be wide.
-                def fill_style(complete, filling):  # narrow chars fill.
-                    fill = (chars[-1],) * complete  # unneeded marks here.
+                def fill_style(complete, filling):
+                    fill = (chars[-1],) * (complete + 1)
                     if filling:
-                        fill += (chars[filling - 1],)  # no widies here.
+                        fill += (chars[filling - 1],)
                     return fill
         else:
             def fill_style(complete, filling):  # invisible fill.
