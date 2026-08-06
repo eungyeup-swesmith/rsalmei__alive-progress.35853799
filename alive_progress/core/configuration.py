@@ -71,8 +71,8 @@ def _float_input_factory(lower, upper):
     def _input(x):
         try:
             x = float(x)
-            return x if lower <= x <= upper else ERROR
-        except TypeError:
+            return x if lower < x <= upper else ERROR
+        except (TypeError, ValueError):
             return ERROR
 
     _input.err_help = f'Expected a float between {lower} and {upper}'
