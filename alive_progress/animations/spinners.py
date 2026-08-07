@@ -224,7 +224,7 @@ def alongside_spinner_factory(*spinner_factories, pivot=None):
             breaker, cycles = lambda: range(frames), 1
         else:
             breaker, cycles = lambda: actual_pivot(), \
-                frames // actual_pivot.total_frames * actual_pivot.cycles
+                actual_pivot.total_frames // frames * actual_pivot.cycles
         return (frame_data(zip(breaker(), *spinners)) for _ in range(cycles))
 
     return inner_spinner_factory
