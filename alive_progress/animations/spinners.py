@@ -36,8 +36,6 @@ def frame_spinner_factory(*frames):
         >>> frame_spinner_factory(('oo', '-'), 'cool', ('it', 'is', 'alive!'))
 
     """
-    # shortcut for single char animations.
-    frames = (tuple(cycle) if isinstance(cycle, str) else cycle for cycle in frames)
 
     # support for unicode grapheme clusters and emoji chars.
     frames = tuple(tuple(to_cells(frame) for frame in cycle) for cycle in frames)
@@ -54,6 +52,8 @@ def frame_spinner_factory(*frames):
                 yield (frame * max_ratio)[:actual_length]
 
         return (frame_data(cycle) for cycle in frames)
+    # shortcut for single char animations.
+    frames = (tuple(cycle) if isinstance(cycle, str) else cycle for cycle in frames)
 
     return inner_spinner_factory
 
