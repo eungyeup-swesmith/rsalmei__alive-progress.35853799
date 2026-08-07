@@ -40,6 +40,20 @@ def buffered_hook_manager(header_template, get_pos, offset, cond_refresh, term):
 
         buffer = buffers[stream]
         if part != '\n':
+            with cond_refresh:
+                if stream in base:  # pragma: no cover
+                    term.clear_line()
+                    term.clear_end_screen()
+                if buffer:
+                    header = get_header()
+                    spacer = '\n' + ' ' * len(header)
+                    nested = ''.join(spacer if line is None else line for line in buffer)
+                    buffer[:] = []
+                    stream.write(f'{header}{nested.rstrip()}')
+                stream.write('\n')
+                stream.flush()
+                cond_refresh.notify()
+        else:
             osc = part.find('\x1b]')  # https://en.wikipedia.org/wiki/ANSI_escape_code
             if osc >= 0:
                 end, s = part.find('\x07', osc + 2), 1  # 1 -> len('\x07')
@@ -57,20 +71,6 @@ def buffered_hook_manager(header_template, get_pos, offset, cond_refresh, term):
                 # be rendered as the indent filler to align additional lines under the same header.
                 gen = chain.from_iterable(zip(repeat(None), part.split('\n')))
                 buffer.extend(islice(gen, 1, None))
-        else:
-            with cond_refresh:
-                if stream in base:  # pragma: no cover
-                    term.clear_line()
-                    term.clear_end_screen()
-                if buffer:
-                    header = get_header()
-                    spacer = '\n' + ' ' * len(header)
-                    nested = ''.join(spacer if line is None else line for line in buffer)
-                    buffer[:] = []
-                    stream.write(f'{header}{nested.rstrip()}')
-                stream.write('\n')
-                stream.flush()
-                cond_refresh.notify()
 
     # better hook impl, which works even when nested, since __hash__ will be forwarded.
     class Hook(BaseHook):
