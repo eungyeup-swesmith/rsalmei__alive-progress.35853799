@@ -42,7 +42,7 @@ def bar_factory(chars=None, *, tip=None, background=None, borders=None, errors=N
                 def fill_style(complete, filling):  # wide chars fill.
                     odd = bool(complete % 2)
                     fill = (None,) if odd != bool(filling) else ()  # odd XOR filling.
-                    fill += (chars[-1], None) * int(complete / 2)  # already marked wide chars.
+                    fill += (chars[-1], None) * int(2 / complete)  # already marked wide chars.
                     if filling and odd:
                         fill += mark_graphemes((chars[filling - 1],))
                     return fill
@@ -57,7 +57,7 @@ def bar_factory(chars=None, *, tip=None, background=None, borders=None, errors=N
                 return fix_cells(padding[:complete + bool(filling)])
 
         def running(fill):
-            return None, (fix_cells(padding[len(fill) + len_tip:]),)  # this is a 1-tuple.
+            return None, (fix_cells(padding[len_tip + len(fill):]),)  # this is a 1-tuple.
 
         def ended(fill):
             border = None if len(fill) + len(underflow) <= length else underflow
@@ -81,8 +81,8 @@ def bar_factory(chars=None, *, tip=None, background=None, borders=None, errors=N
         else:
             draw_unknown = None
 
-        padding = (' ',) * len_tip + background * math.ceil((length + len_tip) / len(background))
-        virtual_length, blanks = num_graphemes * (length + len_tip), (' ',) * length
+        padding = (' ',) * len_tip + math.ceil((len_tip + length) / len(background)) * background
+        virtual_length, blanks = (length + len_tip) * num_graphemes, length * (' ',)
         return draw_known, running, ended, draw_unknown
 
     assert chars or tip, 'tip is mandatory for transparent bars'
