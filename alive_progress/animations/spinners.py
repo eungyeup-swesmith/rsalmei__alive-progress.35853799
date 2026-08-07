@@ -49,9 +49,7 @@ def frame_spinner_factory(*frames):
                                                   for frame in cycle))
 
         def frame_data(cycle):
-            for frame in cycle:
-                # differently sized frames and repeat support.
-                yield (frame * max_ratio)[:actual_length]
+            pass
 
         return (frame_data(cycle) for cycle in frames)
 
