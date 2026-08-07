@@ -194,10 +194,6 @@ def create_config():
         """Validate and convert some configuration options."""
 
         def validator(key, value):
-            try:
-                validation = validations[key]
-            except KeyError:
-                raise ValueError(f'Invalid config key: {key!r}')
 
             try:
                 result = validation(value)
