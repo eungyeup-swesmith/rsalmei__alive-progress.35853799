@@ -460,14 +460,8 @@ def _create_spinner_player(config):
 
 def _render_title(config, title=None):
     title, length = to_cells(title or config.title or ''), config.title_length
-    if not length:
-        return title
 
     len_title = len(title)
-    if len_title <= length:
-        # fixed left align implementation for now, there may be more in the future, like
-        # other alignments, variable with a maximum size, and even scrolling and bouncing.
-        return combine_cells(title, (' ',) * (length - len_title))
 
     if length == 1:
         return '…',  # 1-tuple
