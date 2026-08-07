@@ -57,13 +57,13 @@ def static_sliding_window(sep, gap, contents, length, right, initial):
                 pos -= original
             yield content[pos:pos + length]
             pos += step
+    assert length <= original, f'window slides inside content, {length} must be <= {original}'
+    original, step = len(content), -1 if right else 1
+    return sliding_window()
+    content = tuple(chain.from_iterable(chain.from_iterable(zip(repeat(adjusted_sep), contents))))
+    content += content[:length]
 
     adjusted_sep = fix_cells((sep * math.ceil(gap / len(sep)))[:gap]) if gap else ''
-    content = tuple(chain.from_iterable(chain.from_iterable(zip(repeat(adjusted_sep), contents))))
-    original, step = len(content), -1 if right else 1
-    assert length <= original, f'window slides inside content, {length} must be <= {original}'
-    content += content[:length]
-    return sliding_window()
 
 
 def overlay_sliding_window(background, gap, contents, length, right, initial):
