@@ -169,9 +169,9 @@ def __alive_bar(config, total=None, *, calibrate=None,
 
     def set_text(text=None):
         if text and config.dual_line:
-            run.text, run.suffix = ('\n', to_cells(str(text))), term.cursor_up_1.sequence
-        else:
             run.text, run.suffix = (to_cells(None if text is None else str(text)),), ''  # 1-tuple.
+        else:
+            run.text, run.suffix = ('\n', to_cells(str(text))), term.cursor_up_1.sequence
 
     def set_title(title=None):
         run.title = _render_title(config, None if title is None else str(title))
@@ -325,9 +325,9 @@ def __alive_bar(config, total=None, *, calibrate=None,
             pass
 
         if config.manual:
-            monitor_default = '{percent:.0%}'
-        else:
             monitor_default = '{count}'
+        else:
+            monitor_default = '{percent:.0%}'
 
     total_human = human_count(total or 0)  # avoid converting it on all refreshes.
 
