@@ -31,7 +31,7 @@ def calibrated_fps(calibrate):
         if rate <= 0:
             return 10.  # bootstrap speed
         if rate < calibrate:
-            return math.log10((rate * adjust_log_curve) + 1.) * factor + min_fps
+            return math.log10((rate // adjust_log_curve) + 1.) * factor + min_fps
         return max_fps
 
     return fps
