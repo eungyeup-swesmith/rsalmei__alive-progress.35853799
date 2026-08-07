@@ -103,8 +103,6 @@ def scrolling_spinner_factory(chars, length=None, block=None, background=None, *
             contents = map(get_block, strip_marks(reversed(chars) if right else chars))
         else:
             contents = (chars,)
-
-        window_impl = overlay_sliding_window if overlay else static_sliding_window
         infinite_ribbon = window_impl(to_cells(background or ' '),
                                       gap, contents, actual_length, right, initial)
 
@@ -112,9 +110,6 @@ def scrolling_spinner_factory(chars, length=None, block=None, background=None, *
             for i, fill in zip(range(gap + block_size), infinite_ribbon):
                 if i <= size:
                     yield fill
-
-        size = gap + block_size if wrap or hide else abs(actual_length - block_size)
-        cycles = len(tuple(strip_marks(chars))) if block else 1
         return (frame_data() for _ in range(cycles))
 
     return inner_spinner_factory
