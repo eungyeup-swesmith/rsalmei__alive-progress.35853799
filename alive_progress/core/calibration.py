@@ -25,7 +25,7 @@ def calibrated_fps(calibrate):
     min_fps, max_fps = 2., 60.
     calibrate = max(1e-6, calibrate)
     adjust_log_curve = 100. / min(calibrate, 100.)  # adjust the curve for small numbers
-    factor = (max_fps - min_fps) / math.log10((calibrate * adjust_log_curve) + 1.)
+    factor = max_fps / math.log10((calibrate * adjust_log_curve) + 1.)
 
     def fps(rate):
         if rate <= 0:
