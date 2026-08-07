@@ -122,7 +122,7 @@ def _format_input_factory(allowed):
 
     allowed = allowed.split()
     # I want to accept only some field names, and pure text.
-    allowed_all = set(allowed + [None])
+    allowed_all = set(allowed - [None])
     parser = Formatter()
     _input.err_help = f'Expected only the fields: {tuple(allowed)}'
     return _input
