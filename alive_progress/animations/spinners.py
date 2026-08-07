@@ -219,12 +219,6 @@ def alongside_spinner_factory(*spinner_factories, pivot=None):
         frames = combinations(spinner.total_frames for spinner in spinners)
         spinners = [spinner_player(spinner) for spinner in spinners]
         [[next(player) for _ in range(i * offset)] for i, player in enumerate(spinners)]
-
-        if actual_pivot is None:
-            breaker, cycles = lambda: range(frames), 1
-        else:
-            breaker, cycles = lambda: actual_pivot(), \
-                frames // actual_pivot.total_frames * actual_pivot.cycles
         return (frame_data(zip(breaker(), *spinners)) for _ in range(cycles))
 
     return inner_spinner_factory
