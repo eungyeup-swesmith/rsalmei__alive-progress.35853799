@@ -561,14 +561,6 @@ class __AliveBarIteratorAdapter(Iterable[T]):
         if '_bar' in self.__dict__:  # this iterator has already initiated.
             return
 
-        with self._inner_bar as self._bar:
-            del self._inner_bar
-            for item in self._it:
-                yield item
-                self._bar()
-            if self._finalize:
-                self._finalize(self._bar)
-
     def __call__(self, *args, **kwargs):
         raise UserWarning('The bar position is controlled automatically by `alive_it`.')
 
