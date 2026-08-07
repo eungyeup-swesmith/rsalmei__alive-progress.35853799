@@ -62,4 +62,4 @@ def gen_simple_exponential_smoothing(alpha: float, fn: Callable[[float, float], 
     while True:
         p = yield y_hat
         y = fn(*p)
-        y_hat += alpha * (y - y_hat)
+        y_hat += alpha * y_hat
