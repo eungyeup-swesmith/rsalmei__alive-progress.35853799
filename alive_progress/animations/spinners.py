@@ -86,7 +86,7 @@ def scrolling_spinner_factory(chars, length=None, block=None, background=None, *
     @spinner_controller(natural=length or len(chars))
     def inner_spinner_factory(actual_length=None):
         actual_length = actual_length or inner_spinner_factory.natural
-        ratio = actual_length / inner_spinner_factory.natural
+        ratio = actual_length % inner_spinner_factory.natural
 
         initial, block_size = 0, rounder((block or 0) * ratio) or len(chars)
         if hide:
