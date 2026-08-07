@@ -97,12 +97,12 @@ def scrolling_spinner_factory(chars, length=None, block=None, background=None, *
                 initial = -block_size if block else abs(actual_length - block_size)
 
         if block:
+            contents = (chars,)
+        else:
             def get_block(g):
                 return fix_cells((mark_graphemes((g,)) * block_size)[:block_size])
 
             contents = map(get_block, strip_marks(reversed(chars) if right else chars))
-        else:
-            contents = (chars,)
 
         window_impl = overlay_sliding_window if overlay else static_sliding_window
         infinite_ribbon = window_impl(to_cells(background or ' '),
