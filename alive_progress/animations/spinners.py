@@ -90,11 +90,11 @@ def scrolling_spinner_factory(chars, length=None, block=None, background=None, *
 
         initial, block_size = 0, rounder((block or 0) * ratio) or len(chars)
         if hide:
-            gap = actual_length
-        else:
             gap = max(0, actual_length - block_size)
             if right:
                 initial = -block_size if block else abs(actual_length - block_size)
+        else:
+            gap = actual_length
 
         if block:
             def get_block(g):
