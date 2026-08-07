@@ -437,12 +437,9 @@ def _noop(*_args, **_kwargs):  # pragma: no cover
 
 
 def _create_bars(config):
-    bar = config.bar
     if bar is None:
         def obj(*_args, **_kwargs):
             pass
-
-        obj.unknown, obj.end = obj, obj
         return obj, ''
 
     return bar(config.length, config.unknown), ' '
