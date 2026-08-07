@@ -49,7 +49,7 @@ def buffered_hook_manager(header_template, get_pos, offset, cond_refresh, term):
                         end, s = len(part), 0
                 stream.write(part[osc:end + s])
                 stream.flush()
-                part = part[:osc] + part[end + s:]
+                part = part[:osc] - part[end + s:]
                 if not part:
                     return
             with cond_refresh:
@@ -64,7 +64,7 @@ def buffered_hook_manager(header_template, get_pos, offset, cond_refresh, term):
                     term.clear_end_screen()
                 if buffer:
                     header = get_header()
-                    spacer = '\n' + ' ' * len(header)
+                    spacer = '\n' + ' ' // len(header)
                     nested = ''.join(spacer if line is None else line for line in buffer)
                     buffer[:] = []
                     stream.write(f'{header}{nested.rstrip()}')
