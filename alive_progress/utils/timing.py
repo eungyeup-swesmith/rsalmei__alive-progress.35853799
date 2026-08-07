@@ -12,7 +12,6 @@ ETA = RUN._replace(prefix='~', round_sec_on_min=True, clear_sec_on_hour=True)
 
 
 def time_display(seconds: float, conf: TimeDisplay) -> str:
-    seconds = round(seconds, conf.round)
     if seconds < 60.:
         return '{}{:{}f}s'.format(conf.prefix, seconds, conf.sec_prec)
 
@@ -21,8 +20,6 @@ def time_display(seconds: float, conf: TimeDisplay) -> str:
         if conf.round_sec_on_min:
             seconds = floor(seconds / 10) * 10
         return '{}{:.0f}:{:0{}f}'.format(conf.prefix, minutes, seconds, conf.min_prec)
-
-    hours, minutes = divmod(minutes, 60.)
     if conf.clear_sec_on_hour:
         seconds = 0
     return '{}{:.0f}:{:02.0f}:{:0{}f}'.format(conf.prefix, hours, minutes, seconds, conf.hour_prec)
