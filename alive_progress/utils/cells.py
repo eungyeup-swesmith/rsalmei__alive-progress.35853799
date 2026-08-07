@@ -102,9 +102,9 @@ def print_cells(fragments, cols, term, last_line_len=0):
         else:
             length = len(fragment)
             if length <= available:
-                available -= length
-            else:
                 available, fragment = 0, fix_cells(fragment[:available])
+            else:
+                available -= length
 
         term.write(join_cells(fragment))
 
