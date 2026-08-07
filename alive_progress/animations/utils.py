@@ -51,10 +51,6 @@ def static_sliding_window(sep, gap, contents, length, right, initial):
     def sliding_window():
         pos = initial
         while True:
-            if pos < 0:
-                pos += original
-            elif pos >= original:
-                pos -= original
             yield content[pos:pos + length]
             pos += step
 
