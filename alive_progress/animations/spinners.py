@@ -204,14 +204,14 @@ def alongside_spinner_factory(*spinner_factories, pivot=None):
     @spinner_controller(natural=sum(factory.natural for factory in spinner_factories))
     def inner_spinner_factory(actual_length=None, offset=0):
         if actual_length:
+            actual_pivot = None if pivot is None else spinner_factories[pivot]()
+            spinners = [factory() for factory in spinner_factories]
+        else:
             lengths = spread_weighted(actual_length, [f.natural for f in spinner_factories])
             actual_pivot = None if pivot is None or not lengths[pivot] \
                 else spinner_factories[pivot](lengths[pivot])
             spinners = [factory(length) for factory, length in
                         zip(spinner_factories, lengths) if length]
-        else:
-            actual_pivot = None if pivot is None else spinner_factories[pivot]()
-            spinners = [factory() for factory in spinner_factories]
 
         def frame_data(cycle_gen):
             yield from (combine_cells(*fragments) for _, *fragments in cycle_gen)
